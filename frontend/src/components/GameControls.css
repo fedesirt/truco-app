@@ -1,0 +1,569 @@
+.game-controls {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  height: fit-content;
+}
+
+/* Header de controles */
+.controls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.controls-header h3 {
+  color: white;
+  font-size: 1.3rem;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.turn-status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.your-turn {
+  background: rgba(40, 167, 69, 0.2);
+  color: #28a745;
+  border: 1px solid rgba(40, 167, 69, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.waiting {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Grid de controles */
+.controls-grid {
+  display: grid;
+  gap: 25px;
+}
+
+/* Sección de control */
+.control-section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.control-section:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.control-section h4 {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Botón de jugar carta */
+.btn-play-card {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-play-card.enabled {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-play-card.enabled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+}
+
+.btn-play-card.disabled {
+  background: #6c757d;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Información de carta seleccionada */
+.selected-card-info {
+  background: rgba(102, 126, 234, 0.2);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.selected-card-info p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Niveles de truco */
+.truco-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.btn-truco {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-truco:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+}
+
+.btn-truco:disabled {
+  background: #6c757d;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-retruco {
+  background: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-retruco:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(253, 126, 20, 0.3);
+}
+
+.btn-retruco:disabled {
+  background: #6c757d;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-vale-cuatro {
+  background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-vale-cuatro:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+}
+
+.btn-vale-cuatro:disabled {
+  background: #6c757d;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Truco actual */
+.current-truco {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid rgba(255, 193, 7, 0.4);
+  margin-top: 15px;
+}
+
+.current-truco p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Acciones especiales */
+.special-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-special {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-special:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-special:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Información del juego */
+.game-info {
+  display: grid;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item .label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.info-item .value {
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.info-item .value.yes {
+  color: #28a745;
+}
+
+.info-item .value.no {
+  color: #dc3545;
+}
+
+.info-item .value.status-waiting {
+  color: #ffc107;
+}
+
+.info-item .value.status-playing {
+  color: #28a745;
+}
+
+.info-item .value.status-waitingResponse {
+  color: #dc3545;
+}
+
+/* Consejos del juego */
+.game-tips {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 25px;
+}
+
+.game-tips h4 {
+  color: #ffd700;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.game-tips ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.game-tips li {
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.game-tips li:last-child {
+  border-bottom: none;
+}
+
+/* Animaciones */
+.game-controls {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.control-section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.control-section:nth-child(1) { animation-delay: 0.1s; }
+.control-section:nth-child(2) { animation-delay: 0.2s; }
+.control-section:nth-child(3) { animation-delay: 0.3s; }
+.control-section:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Efectos visuales mejorados */
+.control-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.control-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.6s;
+}
+
+.control-section:hover::before {
+  left: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .game-controls {
+    padding: 20px;
+  }
+  
+  .controls-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .turn-status {
+    align-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-controls {
+    padding: 20px;
+  }
+  
+  .controls-header h3 {
+    font-size: 1.2rem;
+  }
+  
+  .control-section {
+    padding: 15px;
+  }
+  
+  .control-section h4 {
+    font-size: 1rem;
+  }
+  
+  .btn-play-card,
+  .btn-truco,
+  .btn-retruco,
+  .btn-vale-cuatro {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .btn-special {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .game-tips {
+    padding: 15px;
+  }
+  
+  .game-tips h4 {
+    font-size: 1rem;
+  }
+  
+  .game-tips li {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-controls {
+    padding: 15px;
+  }
+  
+  .controls-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .turn-status {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  
+  .control-section {
+    padding: 12px;
+  }
+  
+  .control-section h4 {
+    font-size: 0.9rem;
+  }
+  
+  .btn-play-card,
+  .btn-truco,
+  .btn-retruco,
+  .btn-vale-cuatro {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  
+  .btn-special {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  .selected-card-info,
+  .current-truco {
+    padding: 10px;
+    font-size: 13px;
+  }
+  
+  .info-item .label,
+  .info-item .value {
+    font-size: 12px;
+  }
+  
+  .game-tips {
+    padding: 12px;
+  }
+  
+  .game-tips h4 {
+    font-size: 0.9rem;
+  }
+  
+  .game-tips li {
+    font-size: 12px;
+  }
+}
+
+/* Estados especiales */
+.game-controls.disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.game-controls.disabled::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  z-index: 10;
+}
+
+/* Efectos de profundidad */
+.game-controls {
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.game-controls:hover {
+  box-shadow: 
+    0 8px 15px rgba(0, 0, 0, 0.15),
+    0 3px 6px rgba(0, 0, 0, 0.1);
+}

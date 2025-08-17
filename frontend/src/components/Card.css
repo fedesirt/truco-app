@@ -1,0 +1,326 @@
+.card {
+  width: 80px;
+  height: 120px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.card:hover:not(.disabled) {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card.selected {
+  transform: translateY(-15px) scale(1.1);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  border: 3px solid #667eea;
+}
+
+.card.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.card.disabled:hover {
+  transform: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Interior de la carta */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Esquinas de la carta */
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-corner.top-left {
+  align-self: flex-start;
+}
+
+.card-corner.bottom-right {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.card-value {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-suit {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.card-suit.black {
+  color: #000;
+}
+
+.card-suit.red {
+  color: #dc3545;
+}
+
+/* Centro de la carta */
+.card-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-suit-large {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.card-suit-large.black {
+  color: #000;
+}
+
+.card-suit-large.red {
+  color: #dc3545;
+}
+
+/* Variantes de carta */
+.card.hand-card {
+  width: 90px;
+  height: 135px;
+}
+
+.card.hand-card .card-inner {
+  padding: 10px;
+}
+
+.card.hand-card .card-value {
+  font-size: 16px;
+}
+
+.card.hand-card .card-suit {
+  font-size: 18px;
+}
+
+.card.hand-card .card-suit-large {
+  font-size: 36px;
+}
+
+.card.table-card {
+  width: 70px;
+  height: 105px;
+  cursor: default;
+}
+
+.card.table-card:hover {
+  transform: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card.table-card .card-inner {
+  padding: 6px;
+}
+
+.card.table-card .card-value {
+  font-size: 12px;
+}
+
+.card.table-card .card-suit {
+  font-size: 14px;
+}
+
+.card.table-card .card-suit-large {
+  font-size: 28px;
+}
+
+/* Efectos especiales */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover:not(.disabled)::before {
+  opacity: 1;
+}
+
+.card.selected::before {
+  opacity: 1;
+  background: linear-gradient(45deg, transparent 30%, rgba(102, 126, 234, 0.2) 50%, transparent 70%);
+}
+
+/* Animaciones */
+.card {
+  animation: cardDeal 0.5s ease-out;
+}
+
+@keyframes cardDeal {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.card.selected {
+  animation: cardSelect 0.2s ease-out;
+}
+
+@keyframes cardSelect {
+  0% {
+    transform: translateY(-10px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.15);
+  }
+  100% {
+    transform: translateY(-15px) scale(1.1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 70px;
+    height: 105px;
+  }
+  
+  .card.hand-card {
+    width: 80px;
+    height: 120px;
+  }
+  
+  .card.table-card {
+    width: 60px;
+    height: 90px;
+  }
+  
+  .card-suit-large {
+    font-size: 28px;
+  }
+  
+  .card.hand-card .card-suit-large {
+    font-size: 32px;
+  }
+  
+  .card.table-card .card-suit-large {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 60px;
+    height: 90px;
+  }
+  
+  .card.hand-card {
+    width: 70px;
+    height: 105px;
+  }
+  
+  .card.table-card {
+    width: 50px;
+    height: 75px;
+  }
+  
+  .card-value {
+    font-size: 12px;
+  }
+  
+  .card-suit {
+    font-size: 14px;
+  }
+  
+  .card-suit-large {
+    font-size: 24px;
+  }
+  
+  .card.hand-card .card-suit-large {
+    font-size: 28px;
+  }
+  
+  .card.table-card .card-suit-large {
+    font-size: 20px;
+  }
+}
+
+/* Estados especiales */
+.card.winning {
+  border: 3px solid #28a745;
+  box-shadow: 0 0 20px rgba(40, 167, 69, 0.5);
+}
+
+.card.winning::after {
+  content: '🏆';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 20px;
+  animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Efectos de hover mejorados */
+.card:not(.disabled):hover {
+  z-index: 10;
+}
+
+.card.selected {
+  z-index: 20;
+}
+
+/* Estilos para cartas especiales */
+.card.special {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  border: 2px solid #ffc107;
+}
+
+.card.special .card-value,
+.card.special .card-suit {
+  color: #856404;
+}
+
+.card.special .card-suit-large {
+  color: #856404;
+}
