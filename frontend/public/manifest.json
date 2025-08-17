@@ -1,7 +1,13 @@
 {
   "short_name": "Truco Argentino",
   "name": "Truco Argentino - Juego de Cartas",
-  "description": "El juego de cartas más popular de Argentina, ahora en tu dispositivo móvil",
+  "description": "El juego de cartas más popular de Argentina, ahora en tu dispositivo móvil. Juega truco online con amigos y familiares.",
+  "id": "truco-argentino-app",
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "scope": "/",
+  "scope_extensions": ["https://truco-argentino.vercel.app"],
   "icons": [
     {
       "src": "favicon.ico",
@@ -21,27 +27,30 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#667eea",
-  "background_color": "#764ba2",
-  "orientation": "portrait-primary",
-  "categories": ["games", "entertainment"],
-  "lang": "es-AR",
-  "dir": "ltr",
-  "scope": "/",
+  "theme_color": "#4CAF50",
+  "background_color": "#FFFFFF",
+  "orientation": "portrait",
+  "categories": ["games", "entertainment", "card-games"],
   "prefer_related_applications": false,
   "related_applications": [],
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "screenshots": [
     {
-      "src": "screenshot1.png",
-      "sizes": "1280x720",
+      "src": "logo512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "form_factor": "wide"
-    },
-    {
-      "src": "screenshot2.png",
-      "sizes": "750x1334",
-      "type": "image/png",
-      "form_factor": "narrow"
     }
-  ]
+  ],
+  "background_sync": {
+    "periodic_sync": {
+      "min_period": 86400
+    }
+  },
+  "offline_enabled": true,
+  "push_notifications": {
+    "enabled": true
+  }
 }
