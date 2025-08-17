@@ -1,8 +1,8 @@
 import React from 'react';
-import Card from './Card';
+import CardComponent from './Card';
 import './PlayerHand.css';
 
-interface Card {
+interface CardData {
   id: string;
   suit: string;
   value: string;
@@ -10,7 +10,7 @@ interface Card {
 }
 
 interface PlayerHandProps {
-  cards: Card[];
+  cards: CardData[];
   selectedCard: string | null;
   onCardClick: (cardId: string) => void;
   isMyTurn: boolean;

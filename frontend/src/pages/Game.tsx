@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useGame } from '../contexts/GameContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
-import Card from '../components/Card';
 import GameTable from '../components/GameTable';
 import PlayerHand from '../components/PlayerHand';
 import GameControls from '../components/GameControls';
