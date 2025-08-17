@@ -1,5 +1,5 @@
 import React from 'react';
-import CardComponent from './Card';
+import Card from './Card';
 import './PlayerHand.css';
 
 interface CardData {
@@ -50,7 +50,7 @@ const PlayerHand: React.FC<PlayerHandProps> = ({
               transform: `rotate(${(index - (cards.length - 1) / 2) * 5}deg) translateY(${selectedCard === card.id ? '-20px' : '0'})`
             }}
           >
-            <CardComponent
+            <Card
               id={card.id}
               suit={card.suit}
               value={card.value}
