@@ -1,19 +1,9 @@
 const express = require("express");
-const http = require("http");
-const socketIo = require("socket.io");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
-const path = require("path");
 
 const app = express();
-const server = http.createServer(app);
-const io = socketIo(server, {
-  cors: {
-    origin: "*",
-    methods: ["GET", "POST"]
-  }
-});
 
 // Middleware
 app.use(helmet());
@@ -43,44 +33,33 @@ app.get("/health", (req, res) => {
   res.json({ status: "OK", timestamp: new Date().toISOString() });
 });
 
-// Socket.io para el juego en tiempo real
-const GameManager = require("./services/GameManager");
-const gameManager = new GameManager(io);
-
-io.on("connection", (socket) => {
-  console.log(`Usuario conectado: ${socket.id}`);
-  
-  socket.on("joinGame", (data) => {
-    gameManager.joinGame(socket, data);
-  });
-  
-  socket.on("playCard", (data) => {
-    gameManager.playCard(socket, data);
-  });
-  
-  socket.on("truco", (data) => {
-    gameManager.truco(socket, data);
-  });
-  
-  socket.on("disconnect", () => {
-    console.log(`Usuario desconectado: ${socket.id}`);
-    gameManager.handleDisconnect(socket);
+// Ruta raíz
+app.get("/", (req, res) => {
+  res.json({ 
+    message: "🎮 API de Truco Argentino funcionando correctamente",
+    version: "1.0.0",
+    endpoints: {
+      auth: "/api/auth",
+      user: "/api/user", 
+      game: "/api/game"
+    }
   });
 });
 
-// Servir archivos estáticos del frontend en producción
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../frontend/build")));
-  
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/build", "index.html"));
+// Manejo de errores
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: "Algo salió mal en el servidor" });
+});
+
+// Para desarrollo local
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 3001;
+  app.listen(PORT, () => {
+    console.log(`🎮 Servidor de Truco corriendo en puerto ${PORT}`);
+    console.log(`🌐 API disponible en http://localhost:${PORT}`);
   });
 }
 
-const PORT = process.env.PORT || 3001;
-
-server.listen(PORT, () => {
-  console.log(`🎮 Servidor de Truco corriendo en puerto ${PORT}`);
-  console.log(`🌐 API disponible en http://localhost:${PORT}`);
-  console.log(`🔌 Socket.io disponible en ws://localhost:${PORT}`);
-});
+// Para Vercel (serverless)
+module.exports = app;
