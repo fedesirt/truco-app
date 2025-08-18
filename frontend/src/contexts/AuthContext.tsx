@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import axios from 'axios';
+import { CURRENT_API_URL } from '../config/api';
 
 interface User {
   id: number;
@@ -39,8 +40,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Configurar axios
-  axios.defaults.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+  // Configurar axios con la URL correcta
+  axios.defaults.baseURL = CURRENT_API_URL;
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -108,17 +109,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
-  const value: AuthContextType = {
-    user,
-    loading,
-    login,
-    register,
-    logout,
-    updateUser
-  };
-
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
