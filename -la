@@ -1,0 +1,5 @@
+[33m37ce828[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Corregir manifest.json completamente para PWA Builder
+[33mb04b8d1[m Corregir import de Card en PlayerHand
+[33m08b6bf9[m Corregir uso de CardComponent en PlayerHand
+[33m6d232e8[m Deshabilitar ESLint para build de producción
+[33m6ded1c8[m Corregir errores de linting para build
